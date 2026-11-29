@@ -75,7 +75,7 @@ La clave JWT (`jwt.secret`) en `application.properties` debe ser la misma que la
 El `Dockerfile` usa dos etapas:
 
 1. **Compilación** (`maven:3.9.9-eclipse-temurin-21`): descarga las dependencias (en una capa separada para aprovechar la caché) y genera el `.jar`.
-2. **Ejecución** (`eclipse-temurin:21-jre-alpine`): imagen liviana solo con el JRE, usuario sin privilegios (uid 1001) y la JVM limitada al 75% de la memoria del contenedor.
+2. **Ejecución** (`eclipse-temurin:21-jre-alpine`): imagen liviana solo con el JRE, usuario sin privilegios (uid 1001), `HEALTHCHECK` sobre el puerto 8080 (durante una actualización, Swarm espera a que la réplica nueva esté lista) y la JVM limitada al 75% de la memoria del contenedor.
 
 ```bash
 docker build -t api-gateway:1.0.0 .
