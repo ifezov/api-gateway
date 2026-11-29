@@ -22,5 +22,9 @@ USER 1001
 
 EXPOSE 8080
 
+# Verifica que el puerto responde: en una actualización, Swarm espera a que la réplica nueva esté lista
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --start-interval=5s --retries=3 \
+  CMD ["nc", "-z", "localhost", "8080"]
+
 # La JVM usa como máximo el 75% de la memoria asignada al contenedor
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]
